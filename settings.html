@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<title>Pega Dev Tools Extension Options</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script src="resources\huebee.pkgd.min.js"></script>
+	<script src="resources\jquery-3.4.1.min.js"></script>
+	<style>
+		body {
+			color: #eee;
+			background-color: #3e4b55;
+			font-family: OpenSans, Arial;
+		}
+
+		input#site {
+			width: 240px;
+			margin: 2px 5px;
+		}
+
+		input#label {
+			width: 90px;
+			margin: 2px 5px;
+		}
+
+		button#color {
+			border: 1px solid #181818;
+			width: 65px;
+			border-radius: 2px;
+		}
+
+		button {
+			margin: 5px;
+			cursor: pointer;
+			border-radius: 7px;
+		}
+
+		hr {
+			padding: 0px;
+			margin: 0px;
+		}
+
+		.tooltip {
+			position: relative;
+			display: inline-block;
+			border-bottom: 1px dotted #fff;
+		}
+
+		.helper {
+			border-bottom: 0;
+			top: -4px;
+		}
+
+		.tooltip .tooltipText {
+			visibility: hidden;
+			width: 120px;
+			background-color: #555;
+			color: #fff;
+			text-align: center;
+			border-radius: 6px;
+			padding: 5px;
+			position: absolute;
+			z-index: 1;
+			bottom: 125%;
+			left: 50%;
+			margin-left: -60px;
+			opacity: 0;
+			transition: opacity 0.3s;
+		}
+
+		.tooltip .tooltipText::after {
+			content: "";
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			margin-left: -5px;
+			border-width: 5px;
+			border-style: solid;
+			border-color: #555 transparent transparent transparent;
+		}
+
+		.tooltip:hover .tooltipText {
+			visibility: visible;
+			opacity: 1;
+		}
+
+		h2,
+		h3 {
+			margin-bottom: 3px;
+		}
+
+		.actionButton {
+			background-color: #1B8EC4;
+			color: white;
+			border: none;
+			padding: 8px;
+			font-size: 14px;
+			font-weight: bold;
+		}
+
+		a {
+			color: #beeaff;
+			text-decoration: none;
+			font-weight: bold;
+		}
+
+		a.siteRem {
+			color: #FC543C;
+		}
+
+		.feature {
+			font-size: 10px;
+		}
+
+		.noCheckBox {
+			margin-left: 20px;
+		}
+
+		span.feature a::after {
+			content: '\1F517'; /* Unicode for a link icon */
+		}
+
+		select {
+			margin-top: 2px;
+		}
+	</style>
+	<link rel="stylesheet" href="resources\shared.css" />
+	<link rel="stylesheet" href="resources\huebee.min.css" media="screen" />
+</head>
+
+<body>
+	<div class="PDTrow">
+		<div class="PDTcolumn">
+			<h2>Settings</h2>
+			<input type="checkbox" id="useSiteLabelForBrowserTitle" /><label for="useSiteLabelForBrowserTitle"
+				class="tooltip">Use site label for browser title
+				<span class="tooltipText">If you define an environment in Site Config the browser title will
+					be replaced with the label you provided. Makes it easier to identify
+					an environment in browser tabs.
+				</span>
+			</label>
+			<h3>
+				Dev Studio <span class="feature"><a
+						href="https://github.com/marcin-l/PegaDevTools/wiki/Developer-Studio" target="_blank"
+						rel="noopener noreferrer" title="Go to PegaDevTools wiki">features</a></span>
+				<hr />
+			</h3>
+			<span data-pdt-setting="main">
+				<label for="favicon" class="tooltip noCheckBox">Favicon:
+				<span class="tooltipText">Alters favicon to improve environment identification in browser tabs. <br>
+					"Abbreviated name" will be the first character of Site name plus the last character if it exists, i.e. <strong>STG1</strong> will become <strong>S1</strong>.</span> </label>
+				<select id="favicon" data-pdt-setting-name="favicon"> 
+					<option value="">default</option>
+					<option value="small">show site color</option>
+					<option value="large">show site color and abbreviated name</option>
+				</select><br />			
+				<input type="checkbox" id="hideEnvironmentHeader" data-pdt-setting-name="hideEnvironmentHeader" /><label
+					for="hideEnvironmentHeader" class="tooltip">Hide OOTB environment header
+					<span class="tooltipText">Site Config label is shown in Dev Studio so you might not need to
+						see OOTB environment header.
+					</span> 
+			</label>
+			<br />							
+			</span>
+			<span data-pdt-setting="devstudio">
+				<div><b>Tabs:</b></div>
+				<input type="checkbox" id="devstudioCloseTabMiddleClick" data-pdt-setting-name="closeTabMiddleClick" />
+				<label for="devstudioCloseTabMiddleClick" class="tooltip">Close with middle click
+					<span class="tooltipText">
+						Known issue: might not work for already opened tabs when you reload the browser window.
+					</span>
+				</label>
+				<br /> 
+				<input type="checkbox" id="devstudioHideCloseButton" data-pdt-setting-name="hideCloseButton" />
+				<label for="devstudioHideCloseButton" class="tooltip">Hide close button
+					<span class="tooltipText">
+						Allows to fit more tabs on the screen at once. Close button is not needed when "Close tabs with
+						middle click" feature is enabled when using a mouse.
+					</span>
+				</label>
+				<br />				
+				<input type="checkbox" id="devstudioLongerRuleNames" data-pdt-setting-name="longerRuleNames" />
+				<label for="devstudioLongerRuleNames" class="tooltip">Allow longer rule names
+					<span class="tooltipText">By default rule names in
+						tabs are trimmed to 14 characters,
+						making it sometimes difficult to know which rule is open. <br />This option increases length to
+						20 characters.
+					</span>
+				</label>				
+				<br />
+				<div>
+					<input type="checkbox" id="devstudioExpandTabOnHover" data-pdt-setting-name="expandTabOnHover" />
+					<label for="devstudioExpandTabOnHover" class="tooltip">Expand rule names in tab on hover (BETA)
+						<span class="tooltipText">
+							Known issue: might not work for already opened tabs when you reload the browser window.
+						</span>
+					</label>
+					<br />
+				</div>
+				<div>
+					<input type="checkbox" id="devstudioCheckoutIndicator" data-pdt-setting-name="checkoutIndicator" />
+					<label for="devstudioCheckoutIndicator" class="tooltip">Indicate checked-out rules (ALPHA)
+						<span class="tooltipText">Shows asterisk (*) prefix in tab
+							rule name - feature in Alpha
+							stage</span>
+					</label>
+					<br />
+				</div>
+			</span>
+
+			<h3>
+				Clipboard <span class="feature"><a href="https://github.com/marcin-l/PegaDevTools/wiki/Clipboard"
+						target="_blank" rel="noopener noreferrer" title="Go to PegaDevTools wiki">features</a></span>
+				<hr />
+			</h3>
+			<span data-pdt-setting="clipboard">
+				<input type="checkbox" id="clipboardSplit5050" data-pdt-setting-name="split5050" />
+				<label for="clipboardSplit5050" class="tooltip">Make clipboard tree navigation wider (50%)
+					<span class="tooltipText">Makes navigation easier on bigger monitors.</span>
+				</label>
+				<br />
+				<input type="checkbox" id="clipboardFullscreen" data-pdt-setting-name="clipboardFullscreen" />
+				<label for="clipboardFullscreen" class="tooltip">Display fullscreen
+					<span class="tooltipText">Resizes Clipboard popup</span>
+				</label>
+				<br />				
+			</span>
+
+			<h3>
+				Tracer <span class="feature"><a href="https://github.com/marcin-l/PegaDevTools/wiki/Tracer"
+						target="_blank" rel="noopener noreferrer" title="Go to PegaDevTools wiki">features</a></span>
+				<hr />
+			</h3>
+			<span data-pdt-setting="tracer">
+				<div><b>Settings:</b></div>
+				<input type="checkbox" id="tracerSettingsFullscreen" data-pdt-setting-name="settingsFullscreen" />
+				<label for="tracerSettingsFullscreen" class="tooltip">Display fullscreen
+					<span class="tooltipText">Resizes settings</span>
+				</label>
+				<br />
+				<div><b>Step Page popup:</b></div>
+				<input type="checkbox" id="tracerPageMessagesExpand" data-pdt-setting-name="pageMessagesExpand" />
+				<label for="tracerPageMessagesExpand" class="tooltip">Expand messages on load
+					<span class="tooltipText">Always expand page messages</span>
+				</label>
+				<br />				
+				<input type="checkbox" id="tracerPageSort" data-pdt-setting-name="pagesort" />
+				<label for="tracerPageSort" class="tooltip">Sort properties alphabetically
+					<span class="tooltipText">When viewing a page or parameters top-level properties and pages will be
+						sorted alphabetically in descending order. OOTB order appears to be random.</span>
+				</label>
+				<br />		
+				
+				<!-- 
+					Open:
+					<div><input type="radio" name="tracerOpenBehavior" id="tracerOpenDefault" data-pdt-setting-name="openBehavior"><label
+							for="tracerOpenDefault">in a <b>popup</b> (default Pega behavior)</label></div>
+					<div><input type="radio" name="tracerOpenBehavior" id="tracerOpenTab"><label for="tracerOpenTab">in
+							new <b>tab</b></label> and open property windows in <select id="tracerOpenPagesBehavior">
+							<option value="popup">popup (default)</option>
+							<option value="tab">tab</option>
+						</select></div>
+					<div><input type="radio" name="tracerOpenBehavior" id="tracerOpenWindowedTab" disabled><label
+							for="tracerOpenWindowedTab">in new window with tabs</label></div>
+					 -->
+			</span>
+
+			<h3>
+				Disable components
+				<hr />
+			</h3>
+			<span>
+				<p class="margin-top-0 margin-bottom-small">
+					When you don't like a feature or it breaks Dev Studio you can
+					disable it instead of the whole extension
+				</p>
+
+				<input type="checkbox" id="disableClipboard" /><label for="disableClipboard">Clipboard</label><br />
+				<input type="checkbox" id="disableTracer" /><label for="disableTracer">Tracer</label><br />
+				<input type="checkbox" id="disableDevStudioCustomization" /><label
+					for="disableDevStudioCustomization">Dev Studio customizations</label><br />
+			</span>
+
+			<h3>
+				Agile Studio
+				<hr />
+			</h3>
+			<span>
+				<p class="margin-top-0 margin-bottom-small">
+					Adds closing tabs by middle mouse button click and changes favicon
+				</p>
+
+				<input type="checkbox" id="enableAgilestudio" /><label for="enableAgilestudio">Enable</label><br />
+
+				<h3>
+					Deployment Manager
+					<hr />
+				</h3>
+			</span>
+			<span>
+				<p class="margin-top-0 margin-bottom-small">
+					Changes favicon
+				</p>
+
+				<input class="margin-top-0" type="checkbox" id="enableDeploymentManager" /><label for="enableDeploymentManager">Enable</label><br />				
+			</span>			
+
+			<div id="settingsStatus"></div>
+			<button id="saveSettings" class="actionButton">Save settings</button>
+		</div>
+
+		<div class="PDTcolumn"></div>
+
+		<div class="PDTcolumn">
+			<h2>Site config <button id="addSite">+ Add site</button></h2>
+
+			<div id="siteConfig"></div>
+
+			<div id="status"></div>
+			<button id="saveSiteConfig" class="actionButton">Save site configuration</button>
+		</div>
+		<div class="PDTcolumn">
+			<h2>About this extension</h2>
+			<div>
+				<p>PegaDevTools v<span id="extensionVersion">0.9.9</span> prerelease</p>
+				<p>Author: Marcin Leśniak</p>
+				<p>
+					Visit <a href="https://github.com/marcin-l/PegaDevTools" target="_blank"
+						rel="noopener noreferrer">github.com/marcin-l/PegaDevTools</a> for new releases and check out
+					the <a href="https://github.com/marcin-l/PegaDevTools/wiki" target="_blank"
+						rel="noopener noreferrer">Wiki</a>.
+				</p>
+				<p>
+					There is a list of
+					<a href="https://github.com/marcin-l/PegaDevTools/issues" target="_blank"
+						rel="noopener noreferrer">Known Issues</a>
+					(things to be fixed and features to be implemented). <br />
+					If you found a bug or have a new idea/feature for the extension,
+					<a href="https://github.com/marcin-l/PegaDevTools/issues/new" target="_blank"
+						rel="noopener noreferrer">you can report them on GitHub</a>.
+				</p>
+			</div>
+			<div data-pdt-setting="main">
+				<input type="checkbox" id="debug" data-pdt-setting-name="debug" />
+				<label for="debug" class="tooltip">Enable debug mode
+					<span class="tooltipText"></span>
+				</label>
+			</div>
+			<h2>❤️ Support</h2>
+			<div>
+				<p style="max-width: 600px;">Thank you for using PegaDevTools! If you find this tool helpful and want to help support its continued development, please consider contributing through one of the following platforms:</p>
+				<p>
+					<a style="display:none" href='https://ko-fi.com/X8X0H5EOT' target='_blank' rel="noopener"><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi2.png?v=3' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a> 
+					
+					<br><a href="https://ko-fi.com/pegadevguy" rel="noopener">Ko-Fi</a> - help us maintain and grow PegaDevTools with a recurring or one-time contribution</p>
+				<p><a href="https://www.patreon.com/pegadevguy" rel="noopener">Patreon</a> - become a patron and enjoy exclusive benefits at various tier levels</p>
+				<p><form style="display:none" action="https://www.paypal.com/donate" method="post" target="_top">
+					<input type="hidden" name="business" value="XK4QTBJRLE3H6" />
+					<input type="hidden" name="no_recurring" value="1" />
+					<input type="hidden" name="currency_code" value="USD" />
+					<input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+					<img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+					</form>
+					<a href="https://www.paypal.com/donate/?business=XK4QTBJRLE3H6&no_recurring=0&currency_code=USD" rel="noopener">Paypal</a> - make a one-time donation to show your appreciation and aiding the ongoing development
+				<p>
+					Your generosity helps fuel our progress!
+				</p>
+			</div>
+		</div>
+
+	</div>
+	<!-- <script src="shared.js"></script> -->
+	<script src="settings.js"></script>
+</body>
+
+</html>

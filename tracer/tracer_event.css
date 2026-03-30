@@ -1,0 +1,17 @@
+
+.removeColumn {
+    cursor: pointer;
+    color: darkred;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline;
+}
+
+span.removeColumn {
+    margin-left: 4px;
+}
+
+.removeColumn:hover {
+    background-color: darkred;
+    color: white;
+}

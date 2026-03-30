@@ -1,0 +1,61 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.yaml": "home-assistant"
+		},
+		"cSpell.words": [
+			"agilestudio",
+			"closetag",
+			"cntr",
+			"codemirror",
+			"contextmenu",
+			"Copypz",
+			"datapage",
+			"deploymentmanager",
+			"devstudio",
+			"foldcode",
+			"foldgutter",
+			"fullscreen",
+			"Grealy",
+			"htmlmixed",
+			"hueb",
+			"huebee",
+			"inanchor",
+			"lesniak",
+			"Leśniak",
+			"marcin",
+			"matchtags",
+			"nocopy",
+			"noopener",
+			"noreferrer",
+			"ootb",
+			"pagesort",
+			"Pega",
+			"pegacloud",
+			"portalharnessinsname",
+			"prweb",
+			"PRXML",
+			"Recordkey",
+			"Ruleset",
+			"rulesets",
+			"str",
+			"t",
+			"tabanchor",
+			"threadname",
+			"Tinycon",
+			"tooltiptext",
+			"valign"
+		],
+		"favorites.resources": [
+			{
+				"filePath": "manifest.json",
+				"group": "Default"
+			}
+		]
+	}
+}
